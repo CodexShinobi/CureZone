@@ -126,7 +126,7 @@ export default function Appointment() {
   return (
     <div className="wrap pt-8">
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.35fr]">
-        <section className="lg:sticky lg:top-24">
+        <section className="min-w-0 lg:sticky lg:top-24">
           <DoctorPhoto doctor={doctor} morph eager className="aspect-[4/3] rounded-3xl" />
           <p className="tone mt-5 flex items-center gap-1.5 font-medium" style={{ '--hue': hue }}><Icon size={18} />{doctor.speciality}</p>
           <h1 className="mt-1 text-4xl">{doctor.name}</h1>
@@ -139,7 +139,7 @@ export default function Appointment() {
             </p>
           )}
         </section>
-        <section className="card p-5 sm:p-7">
+        <section className="card min-w-0 p-5 sm:p-7">
           <h2 className="mb-4 text-2xl">Choose a time</h2>
           <Booking key={doctor._id} doctor={doctor} />
         </section>
