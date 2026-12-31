@@ -1,0 +1,10 @@
+{
+  "name": "curezone",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm test --prefix Backend"
+  }
+}

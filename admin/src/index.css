@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-hero: #3546e0;
+  --color-sun: #ffc83d;
+  --color-open: var(--open);
+  --color-bad: var(--bad);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  color-scheme: light;
+  --page: #f4f6fc; --card: #fff; --sunk: #eaeefa; --line: #dbe0f1;
+  --ink: #12163a; --soft: #555c80;
+  --brand: #3546e0; --brand-strong: #2635bd; --open: #08754f; --bad: #c02b3c;
+  --tint-l: 0.92; --tint-c: 0.05; --tone-l: 0.42; --tone-c: 0.13;
+}
+.dark {
+  color-scheme: dark;
+  --page: #0d1026; --card: #161a38; --sunk: #1f2449; --line: #2d335f;
+  --ink: #eef0ff; --soft: #a5accf;
+  --brand: #97a3ff; --brand-strong: #b6bfff; --open: #55d6a4; --bad: #ff8d99;
+  --tint-l: 0.33; --tint-c: 0.06; --tone-l: 0.85; --tone-c: 0.09;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; scrollbar-gutter: stable; }
+  body { @apply bg-page font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-semibold tracking-tight text-balance; }
+  p { @apply text-pretty; }
+  button, [role="button"], summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  ::selection { background: #ffc83d; color: #12163a; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn, .btn-primary, .btn-quiet { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 font-medium whitespace-nowrap transition duration-200 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50; }
+  .btn-primary { @apply bg-hero text-white hover:bg-[#2635bd]; }
+  .btn-quiet { @apply border border-line bg-card hover:border-brand hover:text-brand; }
+  .card { @apply rounded-2xl border border-line bg-card; }
+  .field { @apply min-h-11 w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-soft hover:border-brand/60; }
+  .label { @apply mb-1.5 block text-sm font-medium; }
+  .chip { @apply inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium transition duration-200 hover:border-brand aria-pressed:border-hero aria-pressed:bg-hero aria-pressed:text-white; }
+  .link { @apply font-medium text-brand underline decoration-brand/30 underline-offset-4 transition hover:decoration-brand; }
+
+  /* Every speciality has one hue, set with --hue. */
+  .tint { background: oklch(var(--tint-l) var(--tint-c) var(--hue)); }
+  .tone { color: oklch(var(--tone-l) var(--tone-c) var(--hue)); }
+  .skeleton { @apply rounded-xl bg-sunk; animation: pulse 1.4s ease-in-out infinite; }
+}
+
+.scroll-x { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+
+@keyframes pulse { 50% { opacity: 0.5; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.96) translateY(-6px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.55s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
+  .pop { animation: pop 0.2s var(--ease-out); }
+  /* Scroll-driven, so it runs off the main thread. Browsers without it show content as is. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+  .accordion { transition: grid-template-rows 0.3s var(--ease-out); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition-duration: 0.01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+::view-transition-group(*) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(root) { animation-duration: 0.16s; }
+::view-transition-new(root) { animation-duration: 0.3s; }
+
+.Toastify__toast { font-family: inherit !important; border-radius: 0.9rem !important; background: var(--card) !important; color: var(--ink) !important; border: 1px solid var(--line); }
