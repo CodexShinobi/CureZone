@@ -17,3 +17,7 @@ Book doctor appointments online. Live at https://curezone.vercel.app (staff pane
 4. Start `npm run server` in `Backend`, then `npm run dev` in `frontend` and in `admin`.
 
 Run the tests with `npm test`. Without a reachable `MONGODB_URI`, the site shows sample doctors and turns off accounts and bookings.
+
+## Deploy
+
+Every push to `main` deploys to production on Vercel. Other branches get a preview link.
